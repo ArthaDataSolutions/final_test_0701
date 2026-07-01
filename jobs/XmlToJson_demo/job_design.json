@@ -1,0 +1,279 @@
+{
+  "job_name": "XmlToJson_demo",
+  "analyzer": {
+    "process_description": "This process starts with a hard-coded XML payload containing multiple shipment notifications and parses it into individual Shipment records. Each Shipment element is transformed into a JSON object by mapping XML fields to lowerCamelCase JSON fields. The resulting JSON output is then printed to stdout. There is no external I/O, network call, or explicit error-handling branch shown in the process.",
+    "functional_steps": [
+      "read the embedded XML shipment notification payload from the process start shape",
+      "parse the XML document and split it into individual Shipment elements",
+      "map ShipmentId, OrderId, CarrierCode, TrackingNumber, Status, and EstimatedDelivery into shipmentId, orderId, carrierCode, trackingNumber, status, and estimatedDelivery",
+      "print the resulting JSON output to stdout"
+    ],
+    "config_values": {
+      "inputData": "<ShipmentNotifications>\n  <Shipment>\n    <ShipmentId>SHP-88901</ShipmentId>\n    <OrderId>ORD-2024-0042</OrderId>\n    <CarrierCode>FEDEX</CarrierCode>\n    <TrackingNumber>7489203847561</TrackingNumber>\n    <Status>IN_TRANSIT</Status>\n    <EstimatedDelivery>2024-12-20</EstimatedDelivery>\n  </Shipment>\n  <Shipment>\n    <ShipmentId>SHP-88902</ShipmentId>\n    <OrderId>ORD-2024-0043</OrderId>\n    <CarrierCode>UPS</CarrierCode>\n    <TrackingNumber>1Z999AA10123456784</TrackingNumber>\n    <Status>DELIVERED</Status>\n    <EstimatedDelivery>2024-12-18</EstimatedDelivery>\n  </Shipment>\n</ShipmentNotifications>",
+      "action": "print",
+      "splitElement": "Shipment",
+      "mappings": "ShipmentId->shipmentId;OrderId->orderId;CarrierCode->carrierCode;TrackingNumber->trackingNumber;Status->status;EstimatedDelivery->estimatedDelivery"
+    },
+    "external_refs": [],
+    "complexity_notes": [
+      "Linear 4-shape flow with no branching or looping beyond XML record splitting",
+      "Transformation logic is a simple direct field rename mapping",
+      "Input is embedded test data rather than an external source"
+    ],
+    "migration_risks": [
+      "Target platform must preserve XML splitting semantics for each Shipment element",
+      "JSON output structure is implied and may need explicit array assembly in another platform",
+      "Embedded sample payload may be mistaken for production source configuration during migration"
+    ],
+    "shape_count": 4,
+    "connection_count": 3
+  },
+  "designer": {
+    "summary": "Recommended Talend design: tFixedFlowInput -> tExtractXMLField -> tMap -> tWriteJSONField -> tLogRow. This preserves the embedded XML source, splits on Shipment using XPath, renames fields to lowerCamelCase, serializes each row to JSON, and prints the result. The previously unmapped XML parse shape is best implemented with dedicated component tExtractXMLField, confirmed by KB docs. No tJava/tJavaRow is needed.",
+    "planned_components": [
+      {
+        "boomi_shape_name": "Start",
+        "boomi_shape_type": "start",
+        "talend_component": "tFixedFlowInput",
+        "parameters": {
+          "UNIQUE_NAME": "\"tFixedFlowInput_1\"",
+          "USE_SINGLEMODE": "\"true\"",
+          "MODE": "\"Single Table\"",
+          "NB_ROWS": "\"1\"",
+          "VALUES": "\"inputData=\\\"<ShipmentNotifications>\n  <Shipment>\n    <ShipmentId>SHP-88901</ShipmentId>\n    <OrderId>ORD-2024-0042</OrderId>\n    <CarrierCode>FEDEX</CarrierCode>\n    <TrackingNumber>7489203847561</TrackingNumber>\n    <Status>IN_TRANSIT</Status>\n    <EstimatedDelivery>2024-12-20</EstimatedDelivery>\n  </Shipment>\n  <Shipment>\n    <ShipmentId>SHP-88902</ShipmentId>\n    <OrderId>ORD-2024-0043</OrderId>\n    <CarrierCode>UPS</CarrierCode>\n    <TrackingNumber>1Z999AA10123456784</TrackingNumber>\n    <Status>DELIVERED</Status>\n    <EstimatedDelivery>2024-12-18</EstimatedDelivery>\n  </Shipment>\n</ShipmentNotifications>\\\"\""
+        },
+        "rationale": "Talend omits Boomi start/stop shapes as standalone control nodes, but the embedded payload must still be materialized. tFixedFlowInput is documented for generating a small fixed set of literal rows and is the best fit for Boomi's hard-coded inputData. Define a one-column schema such as inputData:String and emit exactly one row containing the XML string."
+      },
+      {
+        "boomi_shape_name": "Parse XML string to element tree",
+        "boomi_shape_type": "dataProcess",
+        "talend_component": "tExtractXMLField",
+        "parameters": {
+          "UNIQUE_NAME": "\"tExtractXMLField_1\"",
+          "XMLFIELD": "\"inputData\"",
+          "LOOP_XPATH": "\"/ShipmentNotifications/Shipment\"",
+          "MAPPING": "\"ShipmentId->ShipmentId;text(),OrderId->OrderId;text(),CarrierCode->CarrierCode;text(),TrackingNumber->TrackingNumber;text(),Status->Status;text(),EstimatedDelivery->EstimatedDelivery;text()\"",
+          "DIE_ON_ERROR": "\"true\"",
+          "IGNORE_NS": "\"true\""
+        },
+        "rationale": "This is the dedicated XML-processing component requested by the unmapped-shape rule. KB docs confirm tExtractXMLField accepts an XML field, a Loop XPath query, and XPath-based column mappings. It directly preserves Boomi parseXML + splitElement=Shipment semantics by looping over /ShipmentNotifications/Shipment and outputting one Talend row per Shipment."
+      },
+      {
+        "boomi_shape_name": "Convert each Shipment element to JSON object",
+        "boomi_shape_type": "map",
+        "talend_component": "tMap",
+        "parameters": {
+          "UNIQUE_NAME": "\"tMap_1\"",
+          "MAP": "\"ShipmentId->shipmentId,OrderId->orderId,CarrierCode->carrierCode,TrackingNumber->trackingNumber,Status->status,EstimatedDelivery->estimatedDelivery\""
+        },
+        "rationale": "The Boomi map is a pure field rename. tMap is the standard Talend mapper and is already provided in the prefetched KB. Use it to rename the extracted XML columns into the target lowerCamelCase schema before JSON serialization."
+      },
+      {
+        "boomi_shape_name": "Convert each Shipment element to JSON object",
+        "boomi_shape_type": "map",
+        "talend_component": "tWriteJSONField",
+        "parameters": {
+          "UNIQUE_NAME": "\"tWriteJSONField_1\"",
+          "JSONFIELD": "\"json_payload\"",
+          "REMOVE_ROOT": "\"true\"",
+          "COMPACT_FORMAT": "\"true\"",
+          "QUOTE_ALL_VALUES": "\"false\"",
+          "MAP": "\"shipmentId->shipmentId,orderId->orderId,carrierCode->carrierCode,trackingNumber->trackingNumber,status->status,estimatedDelivery->estimatedDelivery\""
+        },
+        "rationale": "Boomi's map target is JSON, so in Talend the relational rename and JSON serialization are typically separated. KB docs confirm tWriteJSONField writes JSON into an output column from incoming row fields. Configure it to produce one compact JSON object per Shipment row in a string column such as json_payload. This covers the JSON-object creation implied by the Boomi map."
+      },
+      {
+        "boomi_shape_name": "Print JSON array to stdout",
+        "boomi_shape_type": "stop",
+        "talend_component": "tLogRow",
+        "parameters": {
+          "UNIQUE_NAME": "\"tLogRow_1\"",
+          "MODE": "\"Basic\"",
+          "PRINT_HEADER": "\"false\"",
+          "PRINT_UNIQUE_NAME": "\"false\""
+        },
+        "rationale": "KB docs confirm tLogRow prints incoming rows to the console/log. That is the closest Talend equivalent to Boomi's print stop shape. It will print each generated JSON object row to stdout/log output. Note: Boomi analysis says 'JSON array', but the visible flow only shows per-record split and print; without an explicit aggregation step, Talend should log one JSON object per Shipment row, matching the actual split flow."
+      }
+    ]
+  },
+  "structure": {
+    "components": [
+      {
+        "unique_name": "tFixedFlowInput_Start",
+        "component": "tFixedFlowInput"
+      },
+      {
+        "unique_name": "tExtractXMLField_ParseXMLStringToElement",
+        "component": "tExtractXMLField"
+      },
+      {
+        "unique_name": "tMap_ConvertEachShipmentElementTo",
+        "component": "tMap"
+      },
+      {
+        "unique_name": "tLogRow_PrintJSONArrayToStdout",
+        "component": "tLogRow"
+      }
+    ],
+    "connections": [
+      {
+        "source": "tFixedFlowInput_Start",
+        "target": "tExtractXMLField_ParseXMLStringToElement",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tExtractXMLField_ParseXMLStringToElement",
+        "target": "tMap_ConvertEachShipmentElementTo",
+        "connector": "FLOW"
+      },
+      {
+        "source": "tMap_ConvertEachShipmentElementTo",
+        "target": "tLogRow_PrintJSONArrayToStdout",
+        "connector": "FLOW"
+      }
+    ],
+    "context_parameters": [
+      {
+        "name": "ORDER_INPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "ORDER_OUTPUT_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "SFTP_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "SFTP_PRIVATE_KEY",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "SFTP_REMOTE_DIR",
+        "value": "",
+        "type": "id_Directory"
+      },
+      {
+        "name": "STOREFRONT_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "STOREFRONT_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_TOKEN_URL",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_CLIENT_ID",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_CLIENT_SECRET",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_OAUTH_SCOPE",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "CRM_API_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_HOST",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PORT",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_DB",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "DW_POSTGRES_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "CRM_LAST_RUN_DEFAULT_ISO",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASE_URL",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_USER",
+        "value": "",
+        "type": "id_String"
+      },
+      {
+        "name": "ERP_BASIC_PASSWORD",
+        "value": "",
+        "type": "id_Password"
+      },
+      {
+        "name": "WS_LISTENER_BASE_PATH",
+        "value": "",
+        "type": "id_File"
+      },
+      {
+        "name": "OPS_ALERT_EMAIL",
+        "value": "",
+        "type": "id_String"
+      }
+    ],
+    "connector_counts": {
+      "FLOW": 3
+    },
+    "node_count": 4,
+    "connection_count": 3,
+    "isolated_nodes": []
+  }
+}

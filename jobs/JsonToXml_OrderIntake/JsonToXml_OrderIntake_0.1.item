@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<talendfile:ProcessType xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:version="2.0" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" hide="false" name="Default">
+    <contextParameter comment="" internalId="_0a239ad4df2098f3b7cf" name="ERP_BASE_URL" prompt="ERP_BASE_URL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_f955b227597f0899cfc1" name="ERP_BASIC_USER" prompt="ERP_BASIC_USER?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+    <contextParameter comment="" internalId="_85e7c211f8cd7a8939a6" name="ERP_BASIC_PASSWORD" prompt="ERP_BASIC_PASSWORD?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
+    <contextParameter comment="" internalId="_6fe7349745a007f1fa6d" name="WS_LISTENER_BASE_PATH" prompt="WS_LISTENER_BASE_PATH?" promptNeeded="false" repositoryContextId="built-in" type="id_File" value=""/>
+    <contextParameter comment="" internalId="_1ddaee4de2fcf895bef6" name="OPS_ALERT_EMAIL" prompt="OPS_ALERT_EMAIL?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="TEXT" name="REPOSITORY_CONNECTION_ID" value="" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="TEXT" name="PARALLELIZE_UNIT_SIZE" value="25000"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+    <elementParameter field="RADIO" name="FROM_FILE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="RADIO" name="FROM_DATABASE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="FILE" name="IMPLICIT_TCONTEXTLOAD_FILE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="OVERRIDE_ENCODING_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="OVERRIDE_ENCODING_IN_EXTRA" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="OVERRIDE_ENCODING_IN_EXTRA:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION_IMPLICIT_CONTEXT" value="" show="false"/>
+    <elementParameter field="TEXT" name="URL_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR_IMPLICIT_CONTEXT" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOAD_NEW_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="NOT_LOAD_OLD_VARIABLE" value="Warning" show="false"/>
+    <elementParameter field="CHECK" name="PRINT_OPERATIONS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_ERROR" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_WARNINGS" value="false" show="false"/>
+    <elementParameter field="CHECK" name="DISABLE_INFO" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_CONSOLE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_FILES_FLAG" value="false" show="false"/>
+    <elementParameter field="DIRECTORY" name="FILE_PATH" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_STATS" value="&quot;stats_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_LOGS" value="&quot;logs_file.txt&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FILENAME_METTER" value="&quot;meter_file.txt&quot;" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="ISO-8859-15" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="ISO-8859-15" show="false"/>
+    <elementParameter field="CHECK" name="ON_DATABASE_FLAG" value="false" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_TYPE" value="JDBCOutput" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="DB_VERSION" value="ORACLE_12" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="DRIVER_JAR" show="false"/>
+    <elementParameter field="TEXT" name="DRIVER_CLASS" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="HOST" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="PORT" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DBNAME" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="DATASOURCE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_STATS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_LOGS" show="false"/>
+    <elementParameter field="TABLE" name="TABLE_METER" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_WARNING" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_REALTIME_STATS" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_HEADERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="HEADER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADER_IMPORT" value="" show="false"/>
+    <elementParameter field="TEXT" name="HEADERFOOTER_FOOTERID" value="" show="false"/>
+    <elementParameter field="CHECK" name="FOOTER_ENABLED" value="false" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_LIBRARY" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_CODE" value="" show="false"/>
+    <elementParameter field="TEXT" name="FOOTER_IMPORT" value="" show="false"/>
+    <routinesParameter id="_ck4D8IMoEe6E_dV-i44Xlg" name="DataMasking"/>
+    <routinesParameter id="_csegwIMoEe6E_dV-i44Xlg" name="TalendString"/>
+    <routinesParameter id="_csB00IMoEe6E_dV-i44Xlg" name="Mathematical"/>
+    <routinesParameter id="_csOCEIMoEe6E_dV-i44Xlg" name="StringHandling"/>
+    <routinesParameter id="_crvg8IMoEe6E_dV-i44Xlg" name="DqStringHandling"/>
+    <routinesParameter id="_csGGQIMoEe6E_dV-i44Xlg" name="Numeric"/>
+    <routinesParameter id="_crcmAIMoEe6E_dV-i44Xlg" name="DataQualityDependencies"/>
+    <routinesParameter id="_csjZQIMoEe6E_dV-i44Xlg" name="TalendStringUtil"/>
+    <routinesParameter id="_crXtgIMoEe6E_dV-i44Xlg" name="DataQuality"/>
+    <routinesParameter id="_cr88UIMoEe6E_dV-i44Xlg" name="DataOperation"/>
+    <routinesParameter id="_csKXsIMoEe6E_dV-i44Xlg" name="Relational"/>
+    <routinesParameter id="_cr1AgIMoEe6E_dV-i44Xlg" name="DQTechnical"/>
+    <routinesParameter id="_cr4q4IMoEe6E_dV-i44Xlg" name="SQLike"/>
+    <routinesParameter id="_csZBMIMoEe6E_dV-i44Xlg" name="TalendDate"/>
+    <routinesParameter id="_csS6kIMoEe6E_dV-i44Xlg" name="TalendDataGenerator"/>
+  </parameters>
+  <node componentName="tSetGlobalVar" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="96" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SetCorrelationProperties" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="set_correlation_id" show="false"/>
+    <elementParameter field="TABLE" name="VARIABLES" value="&quot;correlation.id=&lt;derive from inbound order/request at runtime&gt;; statusCode=&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Set Correlation Properties'  type=setProperties&#10;Configured runtime globals for correlation and HTTP status initialization.&#10;&#10;Component: [processproperty] correlation" show="false"/>
+    <metadata connector="FLOW" name="tSetGlobalVar_SetCorrelationProperties">
+      <column comment="Inbound JSON request body" key="false" length="-1" name="json_payload" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tExtractJSONFields" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="416" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tExtractJSONFields_ParseInboundJSON" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="data_process_parse_json" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="READ_BY" value="JsonPath" show="true"/>
+    <elementParameter field="TEXT" name="JSONFIELD" value="json_payload" show="true"/>
+    <elementParameter field="TEXT" name="LOOP_QUERY" value="&quot;$.orders.lineItems[*]&quot;" show="true"/>
+    <elementParameter field="TABLE" name="MAPPING" show="true">
+      <elementValue elementRef="SCHEMA_COLUMN" value="order_id"/>
+      <elementValue elementRef="QUERY" value="$.orders.id"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="placed_at"/>
+      <elementValue elementRef="QUERY" value="$.orders.placedAt"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="customer_email"/>
+      <elementValue elementRef="QUERY" value="$.orders.customer.email"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="customer_name"/>
+      <elementValue elementRef="QUERY" value="$.orders.customer.name"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="grand_total"/>
+      <elementValue elementRef="QUERY" value="$.orders.totals.grandTotal"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="sku"/>
+      <elementValue elementRef="QUERY" value="$.sku"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="quantity"/>
+      <elementValue elementRef="QUERY" value="$.quantity"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="unit_price"/>
+      <elementValue elementRef="QUERY" value="$.unitPrice"/>
+    </elementParameter>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Parse Inbound JSON'  type=dataProcess&#10;Configured JSONPath extraction from inbound request body into profiled order fields and line items.&#10;&#10;Component: [profile.json] JSON_PurchaseOrder_v1&#10;  field: orders.id: string&#10;  field: orders.placedAt: datetime&#10;  field: orders.customer.email: string&#10;  field: orders.customer.name: string&#10;  field: orders.totals.grandTotal: decimal&#10;  field: orders.lineItems[*].sku: string&#10;  field: orders.lineItems[*].quantity: string&#10;  field: orders.lineItems[*].unitPrice: decimal" show="false"/>
+    <metadata connector="FLOW" name="tExtractJSONFields_ParseInboundJSON">
+      <column comment="Order identifier" key="false" length="-1" name="order_id" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Order placement timestamp" key="false" length="-1" name="placed_at" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Billing contact email" key="false" length="-1" name="customer_email" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Customer name" key="false" length="-1" name="customer_name" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Order grand total" key="false" length="-1" name="grand_total" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Line item SKU" key="false" length="-1" name="sku" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Line item quantity" key="false" length="-1" name="quantity" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Line item unit price" key="false" length="-1" name="unit_price" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="736" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_MapJSONOrderCXMLOrderRequest" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="map_json_to_cxml" show="false"/>
+    <elementParameter field="TEXT" name="MAP" value="&quot;Map parsed JSON order fields to flattened cXML OrderRequest payload columns&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Map JSON Order -&gt; cXML OrderRequest'  type=map&#10;Mapped parsed order fields into a flattened cXML request representation for HTTP POST.&#10;&#10;Component: [map] Map JSON Order -&gt; cXML OrderRequest&#10;  map: orders.id -&gt; OrderRequestHeader/@orderID&#10;  map: orders.placedAt -&gt; OrderRequestHeader/@orderDate&#10;  map: orders.customer.email -&gt; Contact/Email&#10;  map: orders.totals.grandTotal -&gt; Total/Money&#10;  map: constant USD -&gt; Total/Money/@currency&#10;  map: quantity -&gt; ItemOut/@quantity&#10;  map: sku -&gt; ItemID/SupplierPartID" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="cXML order identifier" key="false" length="-1" name="orderID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="cXML order date" key="false" length="-1" name="orderDate" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Billing email" key="false" length="-1" name="billToEmail" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Total amount" key="false" length="-1" name="totalMoney" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Currency code" key="false" length="-1" name="currency" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Item quantity" key="false" length="-1" name="itemQuantity" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Supplier part id" key="false" length="-1" name="supplierPartID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Serialized cXML payload" key="false" length="-1" name="cxml_payload" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="orderID" expression="row2.order_id" type="id_String" nullable="true"/>
+        <mapperTableEntries name="orderDate" expression="row2.placed_at" type="id_String" nullable="true"/>
+        <mapperTableEntries name="billToEmail" expression="row2.customer_email" type="id_String" nullable="true"/>
+        <mapperTableEntries name="totalMoney" expression="row2.grand_total" type="id_String" nullable="true"/>
+        <mapperTableEntries name="currency" expression="&quot;USD&quot;" type="id_String" nullable="true"/>
+        <mapperTableEntries name="itemQuantity" expression="row2.quantity" type="id_String" nullable="true"/>
+        <mapperTableEntries name="supplierPartID" expression="row2.sku" type="id_String" nullable="true"/>
+        <mapperTableEntries name="cxml_payload" expression="&quot;&lt;OrderRequest&gt;&lt;OrderRequestHeader orderID=\&quot;&quot;+row2.order_id+&quot;\&quot; orderDate=\&quot;&quot;+row2.placed_at+&quot;\&quot;&gt;&lt;Contact role=\&quot;billTo\&quot;&gt;&lt;Email&gt;&quot;+row2.customer_email+&quot;&lt;/Email&gt;&lt;/Contact&gt;&lt;Total&gt;&lt;Money currency=\&quot;USD\&quot;&gt;&quot;+row2.grand_total+&quot;&lt;/Money&gt;&lt;/Total&gt;&lt;/OrderRequestHeader&gt;&lt;ItemOut quantity=\&quot;&quot;+row2.quantity+&quot;\&quot;&gt;&lt;ItemID&gt;&lt;SupplierPartID&gt;&quot;+row2.sku+&quot;&lt;/SupplierPartID&gt;&lt;/ItemID&gt;&lt;/ItemOut&gt;&lt;/OrderRequest&gt;&quot;" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row2" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="order_id" type="id_String" nullable="true"/>
+        <mapperTableEntries name="placed_at" type="id_String" nullable="true"/>
+        <mapperTableEntries name="customer_email" type="id_String" nullable="true"/>
+        <mapperTableEntries name="customer_name" type="id_String" nullable="true"/>
+        <mapperTableEntries name="grand_total" type="id_String" nullable="true"/>
+        <mapperTableEntries name="sku" type="id_String" nullable="true"/>
+        <mapperTableEntries name="quantity" type="id_String" nullable="true"/>
+        <mapperTableEntries name="unit_price" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tHTTPClient" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="1056" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHTTPClient_POSTCXMLToSAPERP" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="connector_erp_http" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="context.ERP_BASE_URL+&quot;/cxml/orders&quot;" show="true"/>
+    <elementParameter field="CLOSED_LIST" name="METHOD" value="POST" show="true"/>
+    <elementParameter field="TEXT" name="PROPERTY_TYPE" value="BUILT_IN_OR_REPOSITORY" show="true"/>
+    <elementParameter field="TEXT" name="BODY" value="cxml_payload" show="true"/>
+    <elementParameter field="TEXT" name="RETURNED_CONTENT" value="&quot;Status, headers and body&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'POST cXML to SAP ERP'  type=connectorAction&#10;Configured HTTP POST to ERP base URL plus source operation path /cxml/orders using upstream cXML payload.&#10;&#10;Component: [connection] ERP HTTP Connection&#10;  connector_type: http&#10;  url: https://erp.internal.acmecorp.com&#10;Component: [operation] POST /cxml/orders&#10;  connector_type: http&#10;  method: POST&#10;  action: SEND" show="false"/>
+    <metadata connector="FLOW" name="tHTTPClient_POSTCXMLToSAPERP">
+      <column comment="HTTP status code" key="false" length="-1" name="statusCode" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="HTTP response body" key="false" length="-1" name="body" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Original order id" key="false" length="-1" name="orderID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFilterRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1376" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFilterRow_HTTP2xx" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="decision_http_status" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="LOGICAL_OP" value="and" show="true"/>
+    <elementParameter field="CHECK" name="USE_ADVANCED" value="true" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="ADVANCED_COND" value="row4.statusCode != null &amp;&amp; row4.statusCode.startsWith(&quot;2&quot;)" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'HTTP 2xx?'  type=decision&#10;Configured advanced filter to branch on HTTP status code starting with 2." show="false"/>
+    <metadata connector="FLOW" name="tFilterRow_HTTP2xx">
+      <column comment="HTTP status code" key="false" length="-1" name="statusCode" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="HTTP response body" key="false" length="-1" name="body" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Original order id" key="false" length="-1" name="orderID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tLogRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1696" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tLogRow_NotifySuccess" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="notify_success" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="MODE" value="Basic" show="true"/>
+    <elementParameter field="CHECK" name="PRINT_CONTENT_WITH_LOG4J" value="true" show="true"/>
+    <elementParameter field="TEXT" name="LABEL" value="&quot;INFO: Order accepted by ERP for correlationId=$correlation.id&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Notify Success'  type=notify&#10;Configured success logging output." show="false"/>
+    <metadata connector="FLOW" name="tLogRow_NotifySuccess">
+      <column comment="HTTP status code" key="false" length="-1" name="statusCode" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="HTTP response body" key="false" length="-1" name="body" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Original order id" key="false" length="-1" name="orderID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tLogRow" componentVersion="0.101" offsetLabelX="0" offsetLabelY="0" posX="1696" posY="256">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tLogRow_RouteToDLQAlert" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="notify_failure" show="false"/>
+    <elementParameter field="CLOSED_LIST" name="MODE" value="Basic" show="true"/>
+    <elementParameter field="CHECK" name="PRINT_CONTENT_WITH_LOG4J" value="true" show="true"/>
+    <elementParameter field="TEXT" name="LABEL" value="&quot;ERROR: ERP rejected order $correlation.id status=$statusCode&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Route to DLQ + Alert'  type=notify&#10;Configured failure logging output; source email recipient retained in notes/context for downstream operational alerting.&#10;emailRecipients=integration-ops@acmecorp.com" show="false"/>
+    <metadata connector="FLOW" name="tLogRow_RouteToDLQAlert">
+      <column comment="HTTP status code" key="false" length="-1" name="statusCode" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="HTTP response body" key="false" length="-1" name="body" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Original order id" key="false" length="-1" name="orderID" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="2016" posY="128">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_ReturnACKToCaller" show="false"/>
+    <elementParameter field="TEXT" name="BOOMI_SHAPE_ID" value="return_documents" show="false"/>
+    <elementParameter field="TEXT" name="MAP" value="&quot;Build acknowledgment payload for caller&quot;" show="true"/>
+    <elementParameter field="MEMO_JAVA" name="BOOMI_MIGRATION_NOTES" value="Boomi shape: 'Return ACK to Caller'  type=returnDocuments&#10;Configured acknowledgment payload fields for caller response profile.&#10;&#10;Component: [profile.json] JSON_OrderAck_v1&#10;  field: ack.orderId: string&#10;  field: ack.status: string&#10;  field: ack.correlationId: string&#10;  field: ack.erpStatusCode: integer&#10;  field: ack.message: string" show="false"/>
+    <metadata connector="out1" name="out1">
+      <column comment="Acknowledgment order id" key="false" length="-1" name="orderId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Acknowledgment status" key="false" length="-1" name="status" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Correlation identifier" key="false" length="-1" name="correlationId" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="ERP status code" key="false" length="-1" name="erpStatusCode" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Acknowledgment message" key="false" length="-1" name="message" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column comment="Serialized acknowledgment JSON" key="false" length="-1" name="ack_json" nullable="true" originalLength="-1" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="true"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="orderId" expression="row7.orderID" type="id_String" nullable="true"/>
+        <mapperTableEntries name="status" expression="row7.statusCode != null &amp;&amp; row7.statusCode.startsWith(&quot;2&quot;) ? &quot;SUCCESS&quot; : &quot;FAILURE&quot;" type="id_String" nullable="true"/>
+        <mapperTableEntries name="correlationId" expression="String.valueOf(globalMap.get(&quot;correlation.id&quot;))" type="id_String" nullable="true"/>
+        <mapperTableEntries name="erpStatusCode" expression="row7.statusCode" type="id_String" nullable="true"/>
+        <mapperTableEntries name="message" expression="row7.statusCode != null &amp;&amp; row7.statusCode.startsWith(&quot;2&quot;) ? &quot;Order accepted by ERP&quot; : &quot;ERP rejected order&quot;" type="id_String" nullable="true"/>
+        <mapperTableEntries name="ack_json" expression="&quot;{\&quot;ack\&quot;:{\&quot;orderId\&quot;:\&quot;&quot;+row7.orderID+&quot;\&quot;,\&quot;status\&quot;:\&quot;&quot;+(row7.statusCode != null &amp;&amp; row7.statusCode.startsWith(&quot;2&quot;) ? &quot;SUCCESS&quot; : &quot;FAILURE&quot;)+&quot;\&quot;,\&quot;correlationId\&quot;:\&quot;&quot;+String.valueOf(globalMap.get(&quot;correlation.id&quot;))+&quot;\&quot;,\&quot;erpStatusCode\&quot;:\&quot;&quot;+row7.statusCode+&quot;\&quot;,\&quot;message\&quot;:\&quot;&quot;+(row7.statusCode != null &amp;&amp; row7.statusCode.startsWith(&quot;2&quot;) ? &quot;Order accepted by ERP&quot; : &quot;ERP rejected order&quot;)+&quot;\&quot;}}&quot;" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row7" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="statusCode" type="id_String" nullable="true"/>
+        <mapperTableEntries name="body" type="id_String" nullable="true"/>
+        <mapperTableEntries name="orderID" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="tSetGlobalVar_SetCorrelationProperties" offsetLabelX="0" offsetLabelY="0" source="tSetGlobalVar_SetCorrelationProperties" target="tExtractJSONFields_ParseInboundJSON"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row1" show="false"/></connection><connection connectorName="FLOW" label="row2" lineStyle="0" metaname="tExtractJSONFields_ParseInboundJSON" offsetLabelX="0" offsetLabelY="0" source="tExtractJSONFields_ParseInboundJSON" target="tMap_MapJSONOrderCXMLOrderRequest"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row2" show="false"/></connection><connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" source="tMap_MapJSONOrderCXMLOrderRequest" target="tHTTPClient_POSTCXMLToSAPERP"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="out1" show="false"/></connection><connection connectorName="FLOW" label="row4" lineStyle="0" metaname="tHTTPClient_POSTCXMLToSAPERP" offsetLabelX="0" offsetLabelY="0" source="tHTTPClient_POSTCXMLToSAPERP" target="tFilterRow_HTTP2xx"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row4" show="false"/></connection><connection connectorName="FLOW" label="true" lineStyle="0" metaname="tFilterRow_HTTP2xx" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_HTTP2xx" target="tLogRow_NotifySuccess"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="true" show="false"/></connection><connection connectorName="FLOW" label="false" lineStyle="0" metaname="tFilterRow_HTTP2xx" offsetLabelX="0" offsetLabelY="0" source="tFilterRow_HTTP2xx" target="tLogRow_RouteToDLQAlert"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="false" show="false"/></connection><connection connectorName="FLOW" label="row7" lineStyle="0" metaname="tLogRow_NotifySuccess" offsetLabelX="0" offsetLabelY="0" source="tLogRow_NotifySuccess" target="tMap_ReturnACKToCaller"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row7" show="false"/></connection><connection connectorName="FLOW" label="row8" lineStyle="0" metaname="tLogRow_RouteToDLQAlert" offsetLabelX="0" offsetLabelY="0" source="tLogRow_RouteToDLQAlert" target="tMap_ReturnACKToCaller"><elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false" show="true"/><elementParameter field="TEXT" name="UNIQUE_NAME" value="row8" show="false"/></connection><subjob><elementParameter field="TEXT" name="UNIQUE_NAME" value="tSetGlobalVar_SetCorrelationProperties" show="false"/><elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="0;93;185" show="false"/><elementParameter field="COLOR" name="SUBJOB_COLOR" value="0;93;185" show="true"/></subjob></talendfile:ProcessType>
